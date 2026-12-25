@@ -283,7 +283,7 @@ namespace linerider.Rendering
         {
             Color linecolor = Settings.Colors.AccelerationLine;
             double multiplier = line.Multiplier;
-            int shapecount = (int)Math.Round(multiplier, 3);
+            int shapecount = (int)Math.Min(Math.Abs(multiplier), 3);
             if (multiplier > 3)
                 shapecount += 4;
             GenericVertex[] ret = new GenericVertex[3 * shapecount];
