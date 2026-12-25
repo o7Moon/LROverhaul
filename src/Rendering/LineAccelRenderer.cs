@@ -287,10 +287,11 @@ namespace linerider.Rendering
         {
             Color linecolor = Settings.Colors.AccelerationLine;
             double multiplier = line.Multiplier;
-            int shapecount = (int)Math.Min(multiplier, 3); // this is weird i dont know why we did this but it caused unbounded memory allocation so here is the hall of shame for this single line of code: (int)Math.Round(multiplier, 3);
+            int shapecount = (int)Math.Min(Math.Abs(multiplier), 3); // this is weird i dont know why we did this but it caused unbounded memory allocation so here is the hall of shame for this single line of code: (int)Math.Round(multiplier, 3);
             if (multiplier > 3)
                 shapecount += 4;
             GenericVertex[] ret = new GenericVertex[3 * shapecount];
+
             Angle angle = Angle.FromLine(line.End, line.Start);
             Angle angle2 = Angle.FromRadians(angle.Radians - 1.5708f);
             Vector2d start = line.Position2;
